@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "id": "payments-queue-depth",
+      "name": "Payments queue depth",
+      "component": "payments-messaging",
+      "type": "threshold",
+      "metric": "queue_depth",
+      "value": 180,
+      "warning_threshold": 100,
+      "critical_threshold": 200
+    },
+    {
+      "id": "orders-channel-status",
+      "name": "Orders channel status",
+      "component": "orders-messaging",
+      "type": "status",
+      "actual_status": "STOPPED",
+      "expected_status": "RUNNING"
+    },
+    {
+      "id": "application-disk-usage",
+      "name": "Application disk usage",
+      "component": "application-server",
+      "type": "threshold",
+      "metric": "disk_percent",
+      "value": 92,
+      "warning_threshold": 80,
+      "critical_threshold": 90
+    }
+  ]
+}
